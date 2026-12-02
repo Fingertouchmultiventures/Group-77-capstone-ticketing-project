@@ -1,0 +1,1353 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Group 77 Event Ticketing API",
+    "version": "1.0.0",
+    "description": "Money is whole kobo. Errors look like { \"error\": { \"code\": \"SOLD_OUT\", \"message\": \"...\" } }."
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Health check",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation or rule error"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Wrong role"
+          }
+        }
+      }
+    },
+    "/api/config": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Public settings the website needs",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation or rule error"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Wrong role"
+          }
+        }
+      }
+    },
+    "/api/auth/signup": {
+      "post": {
+        "tags": [
+          "Accounts"
+        ],
+        "summary": "Create an account",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation or rule error"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Wrong role"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {},
+                  "email": {},
+                  "password": {},
+                  "role": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "tags": [
+          "Accounts"
+        ],
+        "summary": "Sign in",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation or rule error"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Wrong role"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {},
+                  "password": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "tags": [
+          "Accounts"
+        ],
+        "summary": "Who am I",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation or rule error"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Wrong role"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/meta": {
+      "get": {
+        "tags": [
+          "Events"
+        ],
+        "summary": "Cities and categories for the filters",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation or rule error"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Wrong role"
+          }
+        }
+      }
+    },
+    "/api/tier-presets": {
+      "get": {
+        "tags": [
+          "Events"
+        ],
+        "summary": "Ready-made ticket types (Regular, VIP, Sapphire, Emerald, tables)",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation or rule error"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Wrong role"
+          }
+        }
+      }
+    },
+    "/api/events": {
+      "get": {
+        "tags": [
+          "Events"
+        ],
+        "summary": "Search, filter and sort published events",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "city",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "maxPrice",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "available",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation or rule error"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Wrong role"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Organizer"
+        ],
+        "summary": "Create a draft event",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation or rule error"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Wrong role"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Allowed roles: organizer.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {},
+                  "description": {},
+                  "category": {},
+                  "city": {},
+                  "venue": {},
+                  "startsAt": {},
+                  "endsAt": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/events/{id}": {
+      "get": {
+        "tags": [
+          "Events"
+        ],
+        "summary": "One event with its ticket types",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation or rule error"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Wrong role"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Organizer"
+        ],
+        "summary": "Edit my event",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation or rule error"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Wrong role"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Allowed roles: organizer."
+      }
+    },
+    "/api/organizer/events": {
+      "get": {
+        "tags": [
+          "Organizer"
+        ],
+        "summary": "My events with sales figures",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation or rule error"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Wrong role"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Allowed roles: organizer."
+      }
+    },
+    "/api/events/{id}/publish": {
+      "post": {
+        "tags": [
+          "Organizer"
+        ],
+        "summary": "Publish an event",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation or rule error"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Wrong role"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Allowed roles: organizer."
+      }
+    },
+    "/api/events/{id}/unpublish": {
+      "post": {
+        "tags": [
+          "Organizer"
+        ],
+        "summary": "Take an event back to draft",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation or rule error"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Wrong role"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Allowed roles: organizer."
+      }
+    },
+    "/api/events/{id}/tiers": {
+      "post": {
+        "tags": [
+          "Organizer"
+        ],
+        "summary": "Add a ticket type",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation or rule error"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Wrong role"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Allowed roles: organizer.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {},
+                  "priceNaira": {},
+                  "capacity": {},
+                  "admits": {},
+                  "description": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tiers/{id}": {
+      "patch": {
+        "tags": [
+          "Organizer"
+        ],
+        "summary": "Change a ticket type",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation or rule error"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Wrong role"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Allowed roles: organizer."
+      }
+    },
+    "/api/events/{id}/bookings": {
+      "get": {
+        "tags": [
+          "Organizer"
+        ],
+        "summary": "Bookings for my event",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation or rule error"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Wrong role"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Allowed roles: organizer."
+      }
+    },
+    "/api/events/{id}/bookings.csv": {
+      "get": {
+        "tags": [
+          "Organizer"
+        ],
+        "summary": "Export bookings as CSV",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation or rule error"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Wrong role"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Allowed roles: organizer."
+      }
+    },
+    "/api/events/{id}/staff": {
+      "get": {
+        "tags": [
+          "Organizer"
+        ],
+        "summary": "Staff assigned to my event",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation or rule error"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Wrong role"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Allowed roles: organizer."
+      },
+      "post": {
+        "tags": [
+          "Organizer"
+        ],
+        "summary": "Assign a staff member by email",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation or rule error"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Wrong role"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Allowed roles: organizer.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/events/{id}/staff/{userId}": {
+      "delete": {
+        "tags": [
+          "Organizer"
+        ],
+        "summary": "Remove a staff member",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation or rule error"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Wrong role"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Allowed roles: organizer."
+      }
+    },
+    "/api/bookings": {
+      "post": {
+        "tags": [
+          "Bookings"
+        ],
+        "summary": "Hold seats (pending until paid)",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation or rule error"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Wrong role"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Allowed roles: attendee.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "tierId": {},
+                  "quantity": {}
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Bookings"
+        ],
+        "summary": "My bookings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation or rule error"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Wrong role"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Allowed roles: attendee."
+      }
+    },
+    "/api/bookings/{ref}": {
+      "get": {
+        "tags": [
+          "Bookings"
+        ],
+        "summary": "One of my bookings",
+        "parameters": [
+          {
+            "name": "ref",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation or rule error"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Wrong role"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Allowed roles: attendee."
+      }
+    },
+    "/api/bookings/{ref}/pay": {
+      "post": {
+        "tags": [
+          "Bookings"
+        ],
+        "summary": "Pay with the mock gateway",
+        "parameters": [
+          {
+            "name": "ref",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation or rule error"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Wrong role"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Allowed roles: attendee.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "method": {},
+                  "card": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bookings/{ref}/refund-preview": {
+      "get": {
+        "tags": [
+          "Bookings"
+        ],
+        "summary": "What a cancel would refund right now",
+        "parameters": [
+          {
+            "name": "ref",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation or rule error"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Wrong role"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Allowed roles: attendee."
+      }
+    },
+    "/api/bookings/{ref}/cancel": {
+      "post": {
+        "tags": [
+          "Bookings"
+        ],
+        "summary": "Cancel and get the refund the policy allows",
+        "parameters": [
+          {
+            "name": "ref",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation or rule error"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Wrong role"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Allowed roles: attendee."
+      }
+    },
+    "/api/bookings/{ref}/ticket": {
+      "get": {
+        "tags": [
+          "Bookings"
+        ],
+        "summary": "Signed QR text for a paid booking",
+        "parameters": [
+          {
+            "name": "ref",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation or rule error"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Wrong role"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Allowed roles: attendee."
+      }
+    },
+    "/api/waitlist": {
+      "post": {
+        "tags": [
+          "Waitlist"
+        ],
+        "summary": "Join the waitlist for a sold-out ticket type",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation or rule error"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Wrong role"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Allowed roles: attendee.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "tierId": {},
+                  "quantity": {}
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Waitlist"
+        ],
+        "summary": "My waitlist spots and offers",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation or rule error"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Wrong role"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Allowed roles: attendee."
+      }
+    },
+    "/api/waitlist/{id}/accept": {
+      "post": {
+        "tags": [
+          "Waitlist"
+        ],
+        "summary": "Accept an offered seat",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation or rule error"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Wrong role"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Allowed roles: attendee."
+      }
+    },
+    "/api/waitlist/{id}": {
+      "delete": {
+        "tags": [
+          "Waitlist"
+        ],
+        "summary": "Leave the waitlist or decline an offer",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation or rule error"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Wrong role"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Allowed roles: attendee."
+      }
+    },
+    "/api/door/events": {
+      "get": {
+        "tags": [
+          "Check-in"
+        ],
+        "summary": "Events I can scan tickets for",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation or rule error"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Wrong role"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Allowed roles: staff, organizer."
+      }
+    },
+    "/api/door/events/{id}/stats": {
+      "get": {
+        "tags": [
+          "Check-in"
+        ],
+        "summary": "Expected and admitted counts",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation or rule error"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Wrong role"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Allowed roles: staff, organizer."
+      }
+    },
+    "/api/checkin": {
+      "post": {
+        "tags": [
+          "Check-in"
+        ],
+        "summary": "Scan a ticket code",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Validation or rule error"
+          },
+          "401": {
+            "description": "Sign in required"
+          },
+          "403": {
+            "description": "Wrong role"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "description": "Allowed roles: staff, organizer.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "eventId": {},
+                  "code": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

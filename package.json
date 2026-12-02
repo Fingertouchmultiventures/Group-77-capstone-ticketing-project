@@ -1,0 +1,18 @@
+{
+  "name": "group77-event-ticketing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Event ticketing and booking: organizers publish events, attendees book and pay (mock), staff check people in with signed QR codes.",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch src/server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-reporter=spec",
+    "seed": "node --disable-warning=ExperimentalWarning scripts/seed.js",
+    "demo": "node --disable-warning=ExperimentalWarning scripts/demo.js",
+    "oversell": "node --disable-warning=ExperimentalWarning scripts/oversell-demo.js",
+    "benchmark": "node --disable-warning=ExperimentalWarning scripts/benchmark.js",
+    "export:openapi": "node --disable-warning=ExperimentalWarning scripts/export-openapi.js"
+  }
+}

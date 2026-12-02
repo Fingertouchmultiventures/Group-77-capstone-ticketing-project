@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | Group 77 Event Ticketing</title>
+  <meta name="theme-color" content="#12372a">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <main class="wrap" id="main">
+    <div class="grid-2">
+      <form class="card stack" id="login" novalidate>
+        <h1>Sign in</h1>
+        <label class="field"><span class="field-label">Email</span><input type="email" id="l-email" autocomplete="username" required></label>
+        <label class="field"><span class="field-label">Password</span><input type="password" id="l-password" autocomplete="current-password" required></label>
+        <div id="l-error" aria-live="polite"></div>
+        <div><button class="btn btn-primary" type="submit">Sign in</button></div>
+      </form>
+      <form class="card stack" id="signup" novalidate>
+        <h2>Create an account</h2>
+        <label class="field"><span class="field-label">Full name</span><input type="text" id="s-name" autocomplete="name" required></label>
+        <label class="field"><span class="field-label">Email</span><input type="email" id="s-email" autocomplete="email" required></label>
+        <label class="field"><span class="field-label">Password</span><input type="password" id="s-password" autocomplete="new-password" minlength="8" required><span class="hint">At least 8 characters.</span></label>
+        <label class="field"><span class="field-label">I am an</span>
+          <select id="s-role">
+            <option value="attendee">Attendee (I want to book tickets)</option>
+            <option value="organizer">Organizer (I run events)</option>
+            <option value="staff">Staff (I scan tickets at the door)</option>
+          </select>
+        </label>
+        <div id="s-error" aria-live="polite"></div>
+        <div><button class="btn btn-primary" type="submit">Create account</button></div>
+      </form>
+    </div>
+    <p class="hint" id="demo-hint"></p>
+  </main>
+  <script type="module" src="/js/pages/login.js"></script>
+  <script type="module" src="/js/pwa.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "Group 77 Event Ticketing",
+  "short_name": "Tickets",
+  "description": "Find events, book tickets and show your QR code at the door.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf6ef",
+  "theme_color": "#12372a",
+  "icons": [
+    { "src": "/img/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

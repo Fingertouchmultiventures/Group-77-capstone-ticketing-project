@@ -1,0 +1,33 @@
+# Render Blueprint: one web service runs the API and the website together.
+# Push the repo to GitHub, then in Render choose New > Blueprint and pick it.
+services:
+  - type: web
+    name: group77-event-ticketing
+    runtime: node
+    plan: free
+    buildCommand: echo "no dependencies to install"
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: NODE_ENV
+        value: production
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: TICKET_SECRET
+        generateValue: true
+      - key: SEED_ON_EMPTY
+        value: "true"
+      # The free plan has no persistent disk, so the SQLite file is reset on every deploy
+      # or restart and the demo data is seeded again. For lasting data, upgrade the plan,
+      # add a disk mounted at /var/data and set DATABASE_FILE=/var/data/tickets.sqlite.
+      - key: DATABASE_FILE
+        value: /tmp/tickets.sqlite
+      # Set these three in the Render dashboard (not in Git) if you want your own details on the mock transfer screen.
+      - key: TRANSFER_BANK_NAME
+        sync: false
+      - key: TRANSFER_ACCOUNT_NAME
+        sync: false
+      - key: TRANSFER_ACCOUNT_NUMBER
+        sync: false

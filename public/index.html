@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Group 77 Event Ticketing: find your next event</title>
+  <meta name="description" content="Browse live shows, food markets and meetups. Book tickets and show your QR code at the door.">
+  <meta name="theme-color" content="#12372a">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <main class="wrap" id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <span class="hero-kicker">Nigeria, live</span>
+        <h1 id="hero-title">Find your next night out.</h1>
+        <p>Live shows, food markets and meetups from Lagos to Ibadan. Book in a minute, walk in with a QR code.</p>
+        <div><a class="btn btn-accent" href="#events">Explore events</a></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"></div>
+    </section>
+
+    <section id="events" aria-labelledby="events-title">
+      <div class="section-head">
+        <h2 id="events-title">Upcoming events</h2>
+        <span class="muted" id="count" aria-live="polite"></span>
+      </div>
+      <form class="card filters" id="filters" role="search" autocomplete="off">
+        <label class="field"><span class="field-label">Search events</span><input type="search" id="q" placeholder="Title, venue or keyword"></label>
+        <label class="field"><span class="field-label">City</span><select id="city"><option value="">All cities</option></select></label>
+        <label class="field"><span class="field-label">Maximum price (&#8358;)</span><input type="number" id="maxPrice" min="0" step="100" inputmode="numeric" placeholder="Any price"></label>
+        <label class="field"><span class="field-label">Sort by</span>
+          <select id="sort">
+            <option value="soonest">Soonest first</option>
+            <option value="price">Lowest price</option>
+            <option value="available">Most tickets available</option>
+          </select>
+        </label>
+        <details class="more">
+          <summary>More filters</summary>
+          <div class="more-grid">
+            <label class="field"><span class="field-label">Category</span><select id="category"><option value="">Any category</option></select></label>
+            <label class="field"><span class="field-label">From date</span><input type="date" id="from"></label>
+            <label class="field"><span class="field-label">To date</span><input type="date" id="to"></label>
+            <label class="check"><input type="checkbox" id="available"> Hide sold-out events</label>
+          </div>
+        </details>
+        <div class="full row row-end"><button class="btn btn-quiet btn-small" type="button" id="reset">Reset filters</button></div>
+      </form>
+      <div id="results" class="cards" aria-busy="true"></div>
+    </section>
+  </main>
+  <script type="module" src="/js/pages/home.js"></script>
+  <script type="module" src="/js/pwa.js"></script>
+</body>
+</html>
