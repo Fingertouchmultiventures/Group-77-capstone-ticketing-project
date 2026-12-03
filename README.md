@@ -64,11 +64,10 @@ There is nothing to `npm install`. On first start the database is created and fi
 
 | Email | Role |
 |---|---|
-| `organizer@demo.test` | Organizer (owns most events) |
-| `organizer2@demo.test` | Organizer |
-| `attendee@demo.test` | Attendee with a paid ticket to the Rooftop Sessions |
-| `chidi@demo.test`, `sade@demo.test` | Attendees holding the two seats of the sold-out Abuja Jazz Night |
-| `staff@demo.test` | Door staff assigned to Eko Rooftop Sessions |
+| `organizer@demo.test` | Organizer: Ademola Kehinde (owns all six events) |
+| `attendee@demo.test` | Attendee with a paid ticket to Aso Oke Fest |
+| `chidi@demo.test` | Attendee holding the sold-out Table for 2 at Johnny Drille Live (join its waitlist with another account) |
+| `staff@demo.test` | Door staff assigned to Aso Oke Fest |
 
 **Test cards** (mock): `4242 4242 4242 4242` succeeds, `4000 0000 0000 0002` is declined.
 

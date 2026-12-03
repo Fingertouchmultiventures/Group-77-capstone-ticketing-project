@@ -78,11 +78,11 @@ test('changing capacity keeps the guests-per-ticket setting', () => {
   assert.equal(updated.capacity, 8);
 });
 
-test('the demo gala has every tier: Sapphire, Emerald, VIP, Regular and the five table sizes', async () => {
+test('the demo Christmas show has every tier: Sapphire, Emerald, VIP, Regular and the five table sizes', async () => {
   const ctx = setup();
   await seedDemoData(ctx);
-  const gala = ctx.services.events.listPublic({ q: 'gala' }).events[0];
-  const names = ctx.services.events.getDetail(gala.id, null).tiers.map((t) => t.name).sort();
+  const show = ctx.services.events.listPublic({ q: 'magic' }).events[0];
+  const names = ctx.services.events.getDetail(show.id, null).tiers.map((t) => t.name).sort();
   assert.deepEqual(names, ['Emerald', 'Regular', 'Sapphire', 'Table for 10', 'Table for 2', 'Table for 4', 'Table for 6', 'Table for 8', 'VIP']);
 });
 
