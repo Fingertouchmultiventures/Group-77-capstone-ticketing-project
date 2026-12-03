@@ -30,7 +30,7 @@ export function buildRoutes({ services, config, clock }) {
 
     // ---- organizer
     R('GET', '/api/organizer/events', ['organizer'], 'My events with sales figures', ({ user }) => ({ events: events.organizerEvents(user) }), { tag: 'Organizer' }),
-    R('POST', '/api/events', ['organizer'], 'Create a draft event', ({ user, body }) => created(events.create(user, body)), { tag: 'Organizer', body: ['title', 'description', 'category', 'city', 'venue', 'startsAt', 'endsAt'] }),
+    R('POST', '/api/events', ['organizer'], 'Create a draft event', ({ user, body }) => created(events.create(user, body)), { tag: 'Organizer', body: ['title', 'description', 'category', 'cover', 'city', 'venue', 'startsAt', 'endsAt'] }),
     R('PATCH', '/api/events/:id', ['organizer'], 'Edit my event', ({ user, params, body }) => events.update(user, params.id, body), { tag: 'Organizer' }),
     R('POST', '/api/events/:id/publish', ['organizer'], 'Publish an event', ({ user, params }) => events.publish(user, params.id), { tag: 'Organizer' }),
     R('POST', '/api/events/:id/unpublish', ['organizer'], 'Take an event back to draft', ({ user, params }) => events.unpublish(user, params.id), { tag: 'Organizer' }),

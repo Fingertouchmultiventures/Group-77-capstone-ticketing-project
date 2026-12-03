@@ -99,3 +99,27 @@ test('an older database file without the guests column is upgraded when opened',
     assert.ok(columns.includes('admits'));
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
+
+test('an event can carry one of the built-in cover pictures, and unknown names are refused', async () => {
+  const ctx = setup();
+  const org = ctx.person('organizer');
+  const { event } = ctx.makeEvent(org);
+  assert.equal(ctx.services.events.update(org, event.id, { cover: 'ballet' }).cover, 'ballet');
+  assert.equal(ctx.services.events.update(org, event.id, { title: 'Renamed' }).cover, 'ballet', 'editing other fields keeps the picture');
+  assert.equal(ctx.services.events.update(org, event.id, { cover: '' }).cover, null);
+  await rejects(() => ctx.services.events.update(org, event.id, { cover: '../../etc/passwd' }), 'VALIDATION');
+});
+
+test('an older database without the cover column is upgraded when opened', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'g77-'));
+  const file = join(dir, 'old.sqlite');
+  try {
+    const old = new DatabaseSync(file);
+    old.exec('CREATE TABLE events (id TEXT PRIMARY KEY, title TEXT)');
+    old.close();
+    const db = openDatabase(file);
+    const columns = db.prepare('PRAGMA table_info(events)').all().map((c) => c.name);
+    db.close();
+    assert.ok(columns.includes('cover'));
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});

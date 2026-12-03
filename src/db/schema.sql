@@ -18,6 +18,7 @@ CREATE TABLE IF NOT EXISTS events (
   title         TEXT NOT NULL CHECK (length(trim(title)) > 0),
   description   TEXT NOT NULL DEFAULT '',
   category      TEXT NOT NULL DEFAULT 'Other',
+  cover         TEXT,
   city          TEXT NOT NULL CHECK (length(trim(city)) > 0),
   venue         TEXT NOT NULL DEFAULT '',
   starts_at     TEXT NOT NULL,

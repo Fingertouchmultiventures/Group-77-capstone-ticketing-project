@@ -96,9 +96,10 @@ const COVER = {
   Music: 'music', 'Food & drink': 'food', Technology: 'tech', 'Art & culture': 'art', Markets: 'market',
   Sports: 'sports', Faith: 'faith', Education: 'edu', Other: 'other',
 };
-export function cover(category, className = '') {
+export function cover(category, className = '', art = null) {
+  const picture = art ? h('img', { class: 'cover-img', src: `/img/covers/${encodeURIComponent(art)}.svg`, alt: '', loading: 'lazy' }) : null;
   return h('div', { class: `cover cover-${COVER[category] || 'other'} ${className}`.trim(), 'aria-hidden': 'true' },
-    h('span', { class: 'cover-chip' }, category));
+    picture, h('span', { class: 'cover-chip' }, category));
 }
 
 export function field(label, input, hint) {

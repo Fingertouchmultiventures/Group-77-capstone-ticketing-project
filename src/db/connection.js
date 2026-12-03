@@ -22,6 +22,8 @@ export function openDatabase(file = ':memory:') {
 
 // Small upgrades for a database file made by an earlier version of the app.
 function migrate(db) {
+  const eventColumns = db.prepare('PRAGMA table_info(events)').all().map((c) => c.name);
+  if (eventColumns.length && !eventColumns.includes('cover')) db.exec('ALTER TABLE events ADD COLUMN cover TEXT');
   const columns = db.prepare('PRAGMA table_info(ticket_tiers)').all().map((c) => c.name);
   if (!columns.includes('admits')) {
     db.exec('ALTER TABLE ticket_tiers ADD COLUMN admits INTEGER NOT NULL DEFAULT 1');

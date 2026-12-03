@@ -5,7 +5,7 @@ import { DomainError } from '../domain/errors.js';
 
 const userOut = (r) => r && { id: r.id, name: r.name, email: r.email, role: r.role, passwordHash: r.password_hash, createdAt: r.created_at };
 const eventOut = (r) => r && {
-  id: r.id, organizerId: r.organizer_id, title: r.title, description: r.description, category: r.category,
+  id: r.id, organizerId: r.organizer_id, title: r.title, description: r.description, category: r.category, cover: r.cover || null,
   city: r.city, venue: r.venue, startsAt: r.starts_at, endsAt: r.ends_at, status: r.status, createdAt: r.created_at,
 };
 const tierOut = (r) => r && {
@@ -83,15 +83,15 @@ export class SqliteRepository {
 
   // ---- events
   insertEvent(e) {
-    this.sql(`INSERT INTO events (id, organizer_id, title, description, category, city, venue, starts_at, ends_at, status, created_at)
-              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
-      .run(e.id, e.organizerId, e.title, e.description, e.category, e.city, e.venue, e.startsAt, e.endsAt ?? null, e.status || 'draft', e.createdAt);
+    this.sql(`INSERT INTO events (id, organizer_id, title, description, category, cover, city, venue, starts_at, ends_at, status, created_at)
+              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+      .run(e.id, e.organizerId, e.title, e.description, e.category, e.cover ?? null, e.city, e.venue, e.startsAt, e.endsAt ?? null, e.status || 'draft', e.createdAt);
     return this.getEvent(e.id);
   }
   getEvent(id) { return eventOut(this.sql('SELECT * FROM events WHERE id = ?').get(id)); }
   updateEvent(id, f) {
-    this.sql(`UPDATE events SET title = ?, description = ?, category = ?, city = ?, venue = ?, starts_at = ?, ends_at = ? WHERE id = ?`)
-      .run(f.title, f.description, f.category, f.city, f.venue, f.startsAt, f.endsAt ?? null, id);
+    this.sql(`UPDATE events SET title = ?, description = ?, category = ?, cover = ?, city = ?, venue = ?, starts_at = ?, ends_at = ? WHERE id = ?`)
+      .run(f.title, f.description, f.category, f.cover ?? null, f.city, f.venue, f.startsAt, f.endsAt ?? null, id);
     return this.getEvent(id);
   }
   setEventStatus(id, status) {

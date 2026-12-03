@@ -4,6 +4,7 @@ import { h, $, clear, renderShell, formatNaira, formatDateTime, toLocalInput, st
 const user = requireRole(['organizer']);
 renderShell('organizer');
 const page = $('#page');
+const COVERS = [['textile', 'Woven cloth'], ['ballet', 'Ballet and dance'], ['bbq', 'Barbecue party'], ['concert', 'Live concert'], ['theatre', 'Stage play'], ['comedy', 'Comedy night']];
 const CATEGORIES = ['Music', 'Food & drink', 'Technology', 'Art & culture', 'Markets', 'Sports', 'Faith', 'Education', 'Other'];
 const open = new Set(); // which event panels are expanded, kept across reloads
 
@@ -22,6 +23,7 @@ async function load() {
 function eventForm(existing, onDone) {
   const title = h('input', { required: true, maxlength: '120', value: existing?.title ?? '' });
   const category = h('select', {}, CATEGORIES.map((c) => h('option', { value: c, selected: existing?.category === c }, c)));
+  const art = h('select', {}, [h('option', { value: '' }, 'Category colour'), ...COVERS.map(([k, label]) => h('option', { value: k, selected: existing?.cover === k }, label))]);
   const city = h('input', { required: true, maxlength: '60', value: existing?.city ?? '' });
   const venue = h('input', { maxlength: '160', value: existing?.venue ?? '' });
   const startsAt = h('input', { type: 'datetime-local', required: true, value: existing ? toLocalInput(existing.startsAt) : '' });
@@ -30,6 +32,7 @@ function eventForm(existing, onDone) {
   const error = h('div', { 'aria-live': 'polite' });
   const form = h('form', { class: 'stack', novalidate: true },
     h('div', { class: 'grid-2' }, field('Title', title), field('Category', category)),
+    field('Cover picture', art),
     h('div', { class: 'grid-2' }, field('City', city), field('Venue', venue)),
     h('div', { class: 'grid-2' }, field('Starts', startsAt), field('Ends (optional)', endsAt)),
     field('Description', description), error,
@@ -39,7 +42,7 @@ function eventForm(existing, onDone) {
     error.replaceChildren();
     try {
       const body = {
-        title: title.value, category: category.value, city: city.value, venue: venue.value, description: description.value,
+        title: title.value, category: category.value, cover: art.value, city: city.value, venue: venue.value, description: description.value,
         startsAt: startsAt.value ? new Date(startsAt.value).toISOString() : '',
         endsAt: endsAt.value ? new Date(endsAt.value).toISOString() : null,
       };

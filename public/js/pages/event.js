@@ -26,7 +26,7 @@ function render() {
   page.append(
     h('div', { class: 'event-head' },
       h('div', { class: 'stack' },
-        cover(event.category, 'cover-large'),
+        cover(event.category, 'cover-large', event.cover),
         h('div', {},
           h('span', { class: 'event-date' }, formatDateTime(event.startsAt)),
           h('h1', {}, event.title),

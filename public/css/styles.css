@@ -122,6 +122,9 @@ input:focus, select:focus, textarea:focus { border-color: var(--green-2); outlin
 .cover-faith { background: radial-gradient(circle at 50% 120%, #fbeccc 0 40%, #6b4a8a 41%); }
 .cover-edu { background: linear-gradient(120deg, #2d3a6b, #6b7fcf); }
 .cover-other { background: linear-gradient(120deg, #3b4a42, #7e8f84); }
+.cover { overflow: hidden; }
+.cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.cover-chip { z-index: 1; }
 .cover-large { height: 240px; border-radius: var(--radius); }
 
 /* event page */

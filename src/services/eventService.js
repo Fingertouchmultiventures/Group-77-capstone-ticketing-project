@@ -4,7 +4,7 @@ import { nairaToKobo, formatNaira } from '../domain/money.js';
 import { searchEvents } from '../domain/eventSearch.js';
 import { TIER_PRESETS } from '../domain/tierPresets.js';
 import {
-  requireText, optionalText, requireInt, requireIsoDate, requireEmail, CATEGORIES,
+  requireText, optionalText, requireInt, requireIsoDate, requireEmail, CATEGORIES, COVERS,
 } from '../domain/validation.js';
 
 export function createEventService({ repo, clock, seats }) {
@@ -22,10 +22,13 @@ export function createEventService({ repo, clock, seats }) {
     const rawEnd = input.endsAt ?? fallback.endsAt;
     const endsAt = rawEnd ? requireIsoDate(rawEnd, 'endsAt') : null;
     if (endsAt && Date.parse(endsAt) <= Date.parse(startsAt)) throw new DomainError('VALIDATION', 'The end must be after the start.', { field: 'endsAt' });
+    const cover = input.cover === undefined ? (fallback.cover ?? null) : (input.cover || null);
+    if (cover !== null && !COVERS.includes(cover)) throw new DomainError('VALIDATION', `Cover must be one of: ${COVERS.join(', ')}.`, { field: 'cover' });
     return {
       title: requireText(input.title ?? fallback.title, 'title', { max: 120 }),
       description: optionalText(input.description ?? fallback.description ?? '', 'description'),
       category,
+      cover,
       city: requireText(input.city ?? fallback.city, 'city', { max: 60 }),
       venue: optionalText(input.venue ?? fallback.venue ?? '', 'venue', 160),
       startsAt,

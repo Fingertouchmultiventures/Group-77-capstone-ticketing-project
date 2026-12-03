@@ -34,7 +34,7 @@ function seatsText(e) {
 
 function card(e) {
   return h('a', { class: 'event-card', href: `/event.html?id=${encodeURIComponent(e.id)}` },
-    cover(e.category),
+    cover(e.category, '', e.cover),
     h('div', { class: 'body' },
       h('span', { class: 'event-date' }, formatDateTime(e.startsAt)),
       h('h3', { class: 'event-title' }, e.title),
