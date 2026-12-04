@@ -4,7 +4,8 @@ import { h, $, clear, renderShell, formatNaira, formatDateTime, toLocalInput, st
 const user = requireRole(['organizer']);
 renderShell('organizer');
 const page = $('#page');
-const COVERS = [['textile', 'Woven cloth'], ['ballet', 'Ballet and dance'], ['bbq', 'Barbecue party'], ['concert', 'Live concert'], ['theatre', 'Stage play'], ['comedy', 'Comedy night']];
+const COVERS = [['textile', 'Woven cloth'], ['ballet', 'Ballet and dance'], ['bbq', 'Barbecue party'], ['concert', 'Live concert'], ['theatre', 'Stage play'], ['comedy', 'Comedy night'],
+  ['aso-oke', 'Aso Oke Fest logo'], ['johnny-drille', 'Concert crowd (photo)'], ['dele-omo-woli', 'Music Rave poster'], ['magic-christmas', 'Saxophone evening (photo)'], ['water-play', 'Stage speaker (photo)']];
 const CATEGORIES = ['Music', 'Food & drink', 'Technology', 'Art & culture', 'Markets', 'Sports', 'Faith', 'Education', 'Other'];
 const open = new Set(); // which event panels are expanded, kept across reloads
 

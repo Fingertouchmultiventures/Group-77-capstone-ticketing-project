@@ -54,5 +54,6 @@ export function requireRole(value) {
 }
 
 // Built-in cover illustrations (public/img/covers/<name>.svg). Empty means: use the category colour.
-export const COVERS = ['textile', 'ballet', 'bbq', 'concert', 'theatre', 'comedy'];
+export const COVERS = ['textile', 'ballet', 'bbq', 'concert', 'theatre', 'comedy',
+  'aso-oke', 'johnny-drille', 'dele-omo-woli', 'magic-christmas', 'water-play']; // the last five are photos
 export const CATEGORIES = ['Music', 'Food & drink', 'Technology', 'Art & culture', 'Markets', 'Sports', 'Faith', 'Education', 'Other'];

@@ -96,9 +96,18 @@ const COVER = {
   Music: 'music', 'Food & drink': 'food', Technology: 'tech', 'Art & culture': 'art', Markets: 'market',
   Sports: 'sports', Faith: 'faith', Education: 'edu', Other: 'other',
 };
+// Cover pictures: the first five are photos or posters (.jpg), the rest are drawn (.svg).
+const PHOTOS = new Set(['aso-oke', 'johnny-drille', 'dele-omo-woli', 'magic-christmas', 'water-play']);
+// Logos and posters are shown whole on a plain background instead of being cropped.
+const SHOWN_WHOLE = new Set(['aso-oke', 'dele-omo-woli']);
+// Where each photo is focused when it is cropped to a wide banner. Set in script because the page's CSP forbids style attributes.
+const FOCUS = { 'johnny-drille': 'center 78%', 'magic-christmas': 'center 35%', 'water-play': 'center 22%' };
+export const focusPhoto = (img, art) => { if (FOCUS[art]) img.style.objectPosition = FOCUS[art]; return img; };
+export const coverSrc = (art) => `/img/covers/${encodeURIComponent(art)}.${PHOTOS.has(art) ? 'jpg' : 'svg'}`;
 export function cover(category, className = '', art = null) {
-  const picture = art ? h('img', { class: 'cover-img', src: `/img/covers/${encodeURIComponent(art)}.svg`, alt: '', loading: 'lazy' }) : null;
-  return h('div', { class: `cover cover-${COVER[category] || 'other'} ${className}`.trim(), 'aria-hidden': 'true' },
+  const whole = art && SHOWN_WHOLE.has(art) ? ` cover-whole cover-whole-${art}` : '';
+  const picture = art ? focusPhoto(h('img', { class: 'cover-img', src: coverSrc(art), alt: '', loading: 'lazy' }), art) : null;
+  return h('div', { class: `cover cover-${COVER[category] || 'other'} ${className}${whole}`.trim(), 'aria-hidden': 'true' },
     picture, h('span', { class: 'cover-chip' }, category));
 }
 
@@ -120,8 +129,7 @@ export function renderShell(active) {
     link('/', 'Explore events', 'home'),
     user && user.role === 'attendee' && link('/tickets.html', 'My tickets', 'tickets'),
     user && user.role === 'organizer' && link('/organizer.html', 'My events', 'organizer'),
-    user && (user.role === 'staff' || user.role === 'organizer') && link('/checkin.html', 'Door check-in', 'checkin'),
-    link('/docs.html', 'API', 'docs'));
+    user && (user.role === 'staff' || user.role === 'organizer') && link('/checkin.html', 'Door check-in', 'checkin'));
 
   const account = user
     ? h('div', { class: 'account' },

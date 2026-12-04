@@ -1,5 +1,5 @@
 import { api } from '../api.js';
-import { h, $, clear, renderShell, formatNaira, formatDateTime, cover, errorBox } from '../ui.js';
+import { h, $, clear, renderShell, formatNaira, formatDateTime, cover, coverSrc, focusPhoto, errorBox } from '../ui.js';
 
 renderShell('home');
 
@@ -43,6 +43,28 @@ function card(e) {
         h('span', { class: 'price' }, e.minPriceKobo === 0 ? 'Free entry' : `From ${formatNaira(e.minPriceKobo)}`),
         seatsText(e))));
 }
+
+// One event in the header: the soonest one that still has seats.
+async function showFeatured() {
+  try {
+    const { events } = await api('GET', '/api/events?sort=soonest&available=true');
+    const e = events[0];
+    if (!e) return;
+    const box = $('#featured');
+    box.href = `/event.html?id=${encodeURIComponent(e.id)}`;
+    box.setAttribute('aria-label', `Featured event: ${e.title}`);
+    box.classList.add('has-event');
+    box.classList.toggle('whole', e.cover === 'aso-oke' || e.cover === 'dele-omo-woli');
+    box.replaceChildren(
+      e.cover ? focusPhoto(h('img', { class: 'hero-img', src: coverSrc(e.cover), alt: '' }), e.cover) : '',
+      h('div', { class: 'hero-event' },
+        h('span', { class: 'hero-tag' }, 'Happening soon'),
+        h('strong', {}, e.title),
+        h('span', {}, `${formatDateTime(e.startsAt)} · ${e.city}`),
+        h('span', { class: 'hero-go' }, e.minPriceKobo === 0 ? 'Free entry · Book now' : `From ${formatNaira(e.minPriceKobo)} · Book now`)));
+  } catch { /* the header just keeps its pattern */ }
+}
+showFeatured();
 
 let latest = 0;
 async function load() {
