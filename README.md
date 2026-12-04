@@ -123,6 +123,7 @@ docs/              user stories, architecture, security checklist, deployment, A
 - [docs/deployment.md](docs/deployment.md): Render and Vercel
 - [docs/ai-log.md](docs/ai-log.md): what the AI did and what the team checked
 - [docs/COVER_PAGE.md](docs/COVER_PAGE.md): cover page for the submission
+- [docs/Group-77-Capstone-Ticketing-Project-Brief.docx](docs/Group-77-Capstone-Ticketing-Project-Brief.docx): Word brief of the whole project, by Ademola Kehinde
 
 ## Deploying
 
